@@ -1,0 +1,2 @@
+obj\Release\net8.0\Protos/Finance.cs \
+obj\Release\net8.0\Protos/FinanceGrpc.cs: Protos/finance.proto

@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+option csharp_namespace = "FinanceSvc.Grpc";
+
+package finance;
+
+service FinanceService {
+  rpc GetUserCurrencies (GetUserCurrenciesRequest) returns (GetUserCurrenciesResponse);
+  rpc GetAllCurrencies (GetAllCurrenciesRequest) returns (GetAllCurrenciesResponse);
+}
+
+message GetUserCurrenciesRequest {
+  string token = 1;
+}
+
+message GetUserCurrenciesResponse {
+  int32 user_id = 1;
+  string user_name = 2;
+  repeated CurrencyDto currencies = 3;
+}
+
+message GetAllCurrenciesRequest {
+}
+
+message GetAllCurrenciesResponse {
+  repeated CurrencyDto currencies = 1;
+}
+
+message CurrencyDto {
+  int32 id = 1;
+  string name = 2;
+  double rate = 3;
+} 
